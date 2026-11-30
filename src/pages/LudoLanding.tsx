@@ -96,14 +96,17 @@ const FRIEND_CODE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
 
 /**
  * The Play link with an install referrer, which Google Play hands back to the
- * app on its first launch. A friend's code in it records who invited the new
- * player, with nothing to type; otherwise it just says the install came from
- * this page.
+ * app on its first launch. A room code in it takes the new player straight
+ * into their friend's room (apps from the next Android build on); a friend's
+ * code records who invited them, with nothing to type; otherwise it just says
+ * the install came from this page.
  */
-function playStoreUrl(friend: string | null): string {
-  const referrer = friend
-    ? `utm_source=invite&utm_medium=friend&friend=${friend}`
-    : 'utm_source=website&utm_medium=landing';
+function playStoreUrl(friend: string | null, room: string | null): string {
+  const referrer = room
+    ? `utm_source=invite&utm_medium=room&room=${room}`
+    : friend
+      ? `utm_source=invite&utm_medium=friend&friend=${friend}`
+      : 'utm_source=website&utm_medium=landing';
   return `${LUDO_PLAY_STORE}&referrer=${encodeURIComponent(referrer)}`;
 }
 
@@ -114,7 +117,7 @@ const LudoLanding: React.FC = () => {
   const rawFriend = params.getAll('friend');
   const friend =
     rawFriend.length === 1 && FRIEND_CODE.test(rawFriend[0].toUpperCase()) ? rawFriend[0].toUpperCase() : null;
-  const playUrl = playStoreUrl(friend);
+  const playUrl = playStoreUrl(friend, invite);
   const heroRef = useReveal<HTMLDivElement>();
   const featuresRef = useReveal<HTMLDivElement>();
   const closeRef = useReveal<HTMLDivElement>();
