@@ -9,6 +9,8 @@ const PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.biszaal.mo
 const PLAY_FROM_SITE = `${PLAY_STORE}&referrer=${encodeURIComponent('utm_source=website&utm_medium=landing')}`;
 const playFromFriend = (code: string) =>
   `${PLAY_STORE}&referrer=${encodeURIComponent(`utm_source=invite&utm_medium=friend&friend=${code}`)}`;
+const playFromRoom = (code: string) =>
+  `${PLAY_STORE}&referrer=${encodeURIComponent(`utm_source=invite&utm_medium=room&room=${code}`)}`;
 
 const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/126';
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15';
@@ -157,6 +159,13 @@ test('invite links preserve the room and suppress the automatic store redirect',
   setUserAgent(IPHONE);
   render(<MemoryRouter initialEntries={['/games/ludo?room=ABCD']}><LudoLanding /></MemoryRouter>);
   expect(screen.getByRole('link', { name: 'Open room in Ludo' })).toHaveAttribute('href', 'ludobiszaal://join/ABCD');
+  tick(5);
+  expect(assigned).toBe('');
+});
+test('a room link on Android carries the room to Google Play in the install referrer', () => {
+  setUserAgent(ANDROID);
+  render(<MemoryRouter initialEntries={['/games/ludo?room=k7px']}><LudoLanding /></MemoryRouter>);
+  expect(screen.getAllByRole('link', { name: /Get it on Google Play/ })[0]).toHaveAttribute('href', playFromRoom('K7PX'));
   tick(5);
   expect(assigned).toBe('');
 });
