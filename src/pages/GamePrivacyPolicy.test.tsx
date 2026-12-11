@@ -162,6 +162,16 @@ test('discloses the install source and device check only when that flag is set (
   expect(screen.queryByText(/one-way scrambled form/)).not.toBeInTheDocument();
 });
 
+test('discloses the anonymous offline-game counts only when that flag is set (Ludo)', () => {
+  render(<GamePrivacyPolicy gameName="Ludo Game" dataPractices="online-multiplayer" hasOfflinePlayCounts />);
+  expect(screen.getByText(/count\s+of each finished day's offline games/)).toBeInTheDocument();
+  expect(screen.getByText(/no account,\s+device identifier or time of day/)).toBeInTheDocument();
+  cleanup();
+
+  render(<GamePrivacyPolicy gameName="Ludo Game" dataPractices="online-multiplayer" />);
+  expect(screen.queryByText(/count\s+of each finished day's offline games/)).not.toBeInTheDocument();
+});
+
 test('leaves the local-only policy untouched by the online-game flags', () => {
   render(<GamePrivacyPolicy gameName="Helicopter Game" dataPractices="local-only" />);
   expect(screen.getByText(/Last updated: July 28, 2026/)).toBeInTheDocument();

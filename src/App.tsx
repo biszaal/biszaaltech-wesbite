@@ -64,8 +64,9 @@ function App() {
                 hasCountryFlags
                 hasReferrals
                 hasInstallAttribution
+                hasOfflinePlayCounts
                 deleteAccountPath="/games/ludo/delete-account"
-                lastUpdated="November 21, 2026"
+                lastUpdated="December 11, 2026"
               />
             }
           />

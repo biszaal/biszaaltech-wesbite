@@ -24,6 +24,8 @@ interface GamePrivacyPolicyProps {
   hasReferrals?: boolean;
   /** Keeps where an Android install came from, and a hashed device ID for the referral abuse check. */
   hasInstallAttribution?: boolean;
+  /** Sends a daily count of games played offline (vs the computer, pass & play), with nothing that identifies the player. */
+  hasOfflinePlayCounts?: boolean;
   /** Path to this game's account deletion page, when it has one (Play requires it). */
   deleteAccountPath?: string;
   /** Shown to players; only bump it for the game whose practices actually changed. */
@@ -43,6 +45,7 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
   hasCountryFlags = false,
   hasReferrals = false,
   hasInstallAttribution = false,
+  hasOfflinePlayCounts = false,
   deleteAccountPath,
   lastUpdated = 'July 28, 2026',
   contactEmail = 'biszaaltech@gmail.com',
@@ -133,6 +136,19 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                     advertising and never shared. It is kept with your account and deleted with it.
                   </p>
                 </>
+              )}
+              {hasOfflinePlayCounts && (
+                <p>
+                  Games against the computer and pass-and-play games run entirely on your device.
+                  So that we can see how much the game is played this way, the game sends us a count
+                  of each finished day's offline games the next time it has a connection: the date, the kind of game, the
+                  rules and number of players, how many were started and finished, whether the
+                  device is iOS or Android, and the app version. The report carries no account,
+                  device identifier or time of day, and a new random report number is used each day,
+                  so the counts cannot be linked to you or to each other. Because they cannot be
+                  traced to anyone, they are kept as anonymous totals and are not part of your
+                  account.
+                </p>
               )}
               <p>
                 {gameName} includes in-game virtual currencies (coins and gems) and cosmetic items.
