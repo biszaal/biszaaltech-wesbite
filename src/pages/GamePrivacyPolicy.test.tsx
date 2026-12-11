@@ -172,6 +172,31 @@ test('discloses the anonymous offline-game counts only when that flag is set (Lu
   expect(screen.queryByText(/count\s+of each finished day's offline games/)).not.toBeInTheDocument();
 });
 
+test('discloses Apple/Google saving, crash reports and opt-in events only when flagged (Ludo)', () => {
+  render(
+    <GamePrivacyPolicy
+      gameName="Ludo Game"
+      dataPractices="online-multiplayer"
+      hasProviderSignIn
+      hasCrashReporting
+      hasOptInAnalytics
+    />,
+  );
+  expect(screen.getByText(/link your Apple or Google account/)).toBeInTheDocument();
+  expect(screen.getByText(/never see your Apple or Google password/)).toBeInTheDocument();
+  expect(screen.getByText(/sends an error report to Sentry/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Sentry' })).toBeInTheDocument();
+  expect(screen.getByText(/it is off unless you turn it\s+on/)).toBeInTheDocument();
+  expect(screen.getByText(/deleted after 90 days/)).toBeInTheDocument();
+  cleanup();
+
+  render(<GamePrivacyPolicy gameName="Ludo Game" dataPractices="online-multiplayer" />);
+  expect(screen.getByText(/you provide an email address and password/)).toBeInTheDocument();
+  expect(screen.queryByText(/link your Apple or Google account/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Sentry/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Help improve/)).not.toBeInTheDocument();
+});
+
 test('leaves the local-only policy untouched by the online-game flags', () => {
   render(<GamePrivacyPolicy gameName="Helicopter Game" dataPractices="local-only" />);
   expect(screen.getByText(/Last updated: July 28, 2026/)).toBeInTheDocument();
