@@ -26,6 +26,12 @@ interface GamePrivacyPolicyProps {
   hasInstallAttribution?: boolean;
   /** Sends a daily count of games played offline (vs the computer, pass & play), with nothing that identifies the player. */
   hasOfflinePlayCounts?: boolean;
+  /** A guest can save the account by linking Apple or Google, as well as by email and password. */
+  hasProviderSignIn?: boolean;
+  /** Sends crash and error reports to Sentry (no IP, anonymous account id only). */
+  hasCrashReporting?: boolean;
+  /** Off-by-default "Help improve" switch that records gameplay events against the account. */
+  hasOptInAnalytics?: boolean;
   /** Path to this game's account deletion page, when it has one (Play requires it). */
   deleteAccountPath?: string;
   /** Shown to players; only bump it for the game whose practices actually changed. */
@@ -46,6 +52,9 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
   hasReferrals = false,
   hasInstallAttribution = false,
   hasOfflinePlayCounts = false,
+  hasProviderSignIn = false,
+  hasCrashReporting = false,
+  hasOptInAnalytics = false,
   deleteAccountPath,
   lastUpdated = 'July 28, 2026',
   contactEmail = 'biszaaltech@gmail.com',
@@ -150,6 +159,17 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                   account.
                 </p>
               )}
+              {hasOptInAnalytics && (
+                <p>
+                  If you turn on Settings › Help improve {gameName} (it is off unless you turn it
+                  on), we also record a short list of gameplay events against your account: when a
+                  session starts, when a match starts and finishes, when you cancel a search, reconnect, share or
+                  join an invite, and when a purchase or rewarded ad is delivered. These record
+                  what happened and when, and nothing else: no chat, no names, and no advertising
+                  identifier. Turning the setting off stops this and deletes the events already
+                  recorded.
+                </p>
+              )}
               <p>
                 {gameName} includes in-game virtual currencies (coins and gems) and cosmetic items.
                 We store your balances, the items and entitlements linked to your account, your
@@ -168,8 +188,22 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
               )}
               <p>
                 Saving your account is optional. If you choose to save it — so your progress carries
-                to a new device — you provide an email address and password, which we store so you
-                can sign back in. You can otherwise keep playing as a guest indefinitely without
+                to a new device —{' '}
+                {hasProviderSignIn ? (
+                  <>
+                    you either link your Apple or Google account, or provide an email address and
+                    password, which we store so you can sign back in. When you link Apple or Google,
+                    we receive an identifier for that account and the email address it shares with
+                    us (Apple lets you share a private relay address instead of your real one); we
+                    never see your Apple or Google password.
+                  </>
+                ) : (
+                  <>
+                    you provide an email address and password, which we store so you can sign back
+                    in.
+                  </>
+                )}{' '}
+                You can otherwise keep playing as a guest indefinitely without
                 providing them. So that reinstalling the game doesn't cost you your progress, a
                 sign-in token is also kept in your device's secure storage (the iOS Keychain or
                 Android Keystore). On iOS that storage can outlive deleting the app, which means
@@ -312,9 +346,26 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                   </p>
                 </>
               )}
+              {hasCrashReporting && (
+                <p>
+                  When the game crashes or a feature fails, it sends an error report to Sentry, an
+                  error-monitoring service, so we can find and fix the problem. A report contains
+                  the technical details of the error, the app version, your device's model and
+                  operating system, and your anonymous account identifier, so we can tell whether
+                  a problem hit one player or many. It does not contain your username, chat, email
+                  address or IP address; Sentry works out an approximate country from the
+                  connection and keeps only that.
+                </p>
+              )}
               <p>
                 You can review each provider's privacy practices:{' '}
                 <a href="https://supabase.com/privacy" target="_blank" rel="noreferrer">Supabase</a>
+                {hasCrashReporting && (
+                  <>
+                    ,{' '}
+                    <a href="https://sentry.io/privacy/" target="_blank" rel="noreferrer">Sentry</a>
+                  </>
+                )}
                 {hasPushNotifications && (
                   <>
                     ,{' '}
@@ -538,6 +589,11 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                     ? ' A push token is removed as soon as you turn notifications off, when your device' +
                       ' reports that it no longer accepts them, or with your account.'
                     : ''}
+                  {hasOptInAnalytics
+                    ? ' Gameplay events recorded with Help improve turned on are deleted after 90 days,' +
+                      ' when you turn the setting off, or with your account.'
+                    : ''}
+                  {hasCrashReporting ? ' Error reports are kept by Sentry for up to 90 days.' : ''}
                 </p>
                 <p>
                   You can delete your account from the Account screen inside the game, which removes the
@@ -584,6 +640,12 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
               You can turn notifications off at any time in the game under Settings › Notifications,
               or in your device's notification settings. Doing it in the game also deletes the push
               token we hold for that device.
+            </p>
+          )}
+          {hasOptInAnalytics && (
+            <p>
+              You can turn Settings › Help improve {gameName} on or off at any time. Turning it off
+              deletes the gameplay events already recorded for your account.
             </p>
           )}
           {hasLocalReminders && (
