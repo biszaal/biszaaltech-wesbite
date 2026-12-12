@@ -69,7 +69,7 @@ function App() {
                 hasCrashReporting
                 hasOptInAnalytics
                 deleteAccountPath="/games/ludo/delete-account"
-                lastUpdated="December 11, 2026"
+                lastUpdated="December 12, 2026"
               />
             }
           />

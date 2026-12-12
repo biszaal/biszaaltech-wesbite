@@ -37,7 +37,7 @@ test('keeps section numbering contiguous in both variants', () => {
   unmount();
 
   render(<GamePrivacyPolicy gameName="Ludo Game" dataPractices="online-multiplayer" />);
-  expect(numbering()).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9']);
+  expect(numbering()).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
   cleanup();
 
   // A leaderboard keeps data on our servers too, so it earns the same section.
@@ -121,7 +121,7 @@ test('discloses push notifications, retention, and account recovery (Ludo)', () 
   expect(screen.getByText(/iOS Keychain or\s+Android Keystore/)).toBeInTheDocument();
   // Retention windows and in-app deletion.
   expect(
-    screen.getByRole('heading', { name: '6. How Long We Keep Your Data' })
+    screen.getByRole('heading', { name: '7. How Long We Keep Your Data' })
   ).toBeInTheDocument();
   // Retention windows must track the reaper in migration 0038, not the 0021 ones.
   expect(screen.getByText(/moves are removed 24 hours after they are played/)).toBeInTheDocument();
@@ -137,7 +137,7 @@ test('discloses the country flag and referrals only when those flags are set (Lu
   // Country: a two-letter code shown to other players, from the network, never an IP or a
   // precise location, and a switch that hides it and deletes it.
   expect(screen.getByText(/two-letter code/)).toBeInTheDocument();
-  expect(screen.getByText(/never store your IP address/)).toBeInTheDocument();
+  expect(screen.getByText(/never keep\s+your city or your exact location/)).toBeInTheDocument();
   expect(screen.getByText(/Settings › Show my country flag/)).toBeInTheDocument();
   // Referrals: who invited whom, recorded so both players can be rewarded.
   expect(screen.getByText(/record that they invited you/)).toBeInTheDocument();
@@ -195,6 +195,42 @@ test('discloses Apple/Google saving, crash reports and opt-in events only when f
   expect(screen.queryByText(/link your Apple or Google account/)).not.toBeInTheDocument();
   expect(screen.queryByText(/Sentry/)).not.toBeInTheDocument();
   expect(screen.queryByText(/Help improve/)).not.toBeInTheDocument();
+});
+
+test('gives the online policy legal bases, sign-in records, encryption and the ICO right', () => {
+  render(
+    <GamePrivacyPolicy
+      gameName="Ludo Game"
+      dataPractices="online-multiplayer"
+      hasAds
+      hasPushNotifications
+      hasCountryFlags
+      hasInstallAttribution
+      hasOfflinePlayCounts
+      hasCrashReporting
+      hasOptInAnalytics
+    />,
+  );
+  expect(screen.getByRole('heading', { name: /Legal Bases/ })).toBeInTheDocument();
+  expect(
+    screen.getByText(/finding and fixing errors \(error reports\), showing your country flag, which you can turn off, seeing which links bring players to the game and counting offline games anonymously\. We use only/),
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(/notifications, personalized ads \(where you allow them\) and the optional Help improve Ludo Game events\. You can withdraw/),
+  ).toBeInTheDocument();
+  expect(screen.getByText(/records\s+the IP address the request came from/)).toBeInTheDocument();
+  expect(screen.getByText(/your approximate\s+location \(worked out from your IP address\)/)).toBeInTheDocument();
+  expect(screen.getByText(/encrypted in transit \(HTTPS\/TLS\)/)).toBeInTheDocument();
+  expect(screen.getByText(/Frankfurt, Germany/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'ico.org.uk' })).toBeInTheDocument();
+  // The flag paragraph must no longer claim the IP address is never stored.
+  expect(screen.queryByText(/never store\s+your IP address/)).not.toBeInTheDocument();
+  cleanup();
+
+  render(<GamePrivacyPolicy gameName="Helicopter Game" dataPractices="local-only" />);
+  expect(screen.queryByRole('heading', { name: /Legal Bases/ })).not.toBeInTheDocument();
+  expect(screen.queryByText(/Frankfurt/)).not.toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: 'ico.org.uk' })).not.toBeInTheDocument();
 });
 
 test('leaves the local-only policy untouched by the online-game flags', () => {
