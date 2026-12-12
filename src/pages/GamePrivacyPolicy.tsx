@@ -145,8 +145,10 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                     We also record an identifier for your device, in a one-way scrambled form that
                     cannot be turned back into the original. On Android this is derived from the
                     device's Android ID; on iOS it is a random value the game creates. It is used only
-                    to stop one phone from collecting the same invite reward more than once, never for
-                    advertising and never shared. It is kept with your account and deleted with it.
+                    to stop one phone from collecting the same invite reward, or the first-game reward,
+                    more than once, never for advertising and never shared. It is kept with your account
+                    and deleted with it, except that a phone which has received the first-game reward
+                    stays marked, with no link to any account, so it cannot receive it again.
                   </p>
                 </>
               )}

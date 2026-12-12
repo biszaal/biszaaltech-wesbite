@@ -80,6 +80,7 @@ function App() {
                 gameName="Ludo Game"
                 storeName="Ludo Classic: Board Game"
                 bundleId="com.biszaal.mobile"
+                lastUpdated="December 12, 2026"
               />
             }
           />
