@@ -69,7 +69,7 @@ function App() {
                 hasCrashReporting
                 hasOptInAnalytics
                 deleteAccountPath="/games/ludo/delete-account"
-                lastUpdated="December 11, 2026"
+                lastUpdated="December 12, 2026"
               />
             }
           />
@@ -80,6 +80,7 @@ function App() {
                 gameName="Ludo Game"
                 storeName="Ludo Classic: Board Game"
                 bundleId="com.biszaal.mobile"
+                lastUpdated="December 12, 2026"
               />
             }
           />

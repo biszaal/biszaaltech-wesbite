@@ -33,6 +33,18 @@ const retained: Array<{ what: string; how_long: string }> = [
     how_long: 'Up to 24 hours for a room nobody finished; up to 7 days for a completed match',
   },
   {
+    what:
+      'Feedback you sent from the game, as an anonymous note about the app: your account and email ' +
+      'address are removed from it',
+    how_long: 'Until we have dealt with the report',
+  },
+  {
+    what:
+      'If your phone received the first-game reward: a one-way scrambled identifier of the phone, with ' +
+      'no link to any account, so the same phone cannot receive the reward again',
+    how_long: 'For as long as the game offers that reward',
+  },
+  {
     what: 'Encrypted database backups that may still contain a copy. They are never used to restore a deleted account',
     how_long: 'Up to 30 days, after which the backup expires',
   },

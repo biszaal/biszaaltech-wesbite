@@ -48,3 +48,9 @@ test('links back to the privacy policy for the same game', () => {
     screen.getByRole('link', { name: 'biszaaltech.com/games/ludo/privacy' })
   ).toHaveAttribute('href', '/games/ludo/privacy');
 });
+
+test('says feedback and the first-game phone marker outlive the account, without it', () => {
+  renderPage();
+  expect(screen.getByText(/your account and email\s+address are removed from it/)).toBeInTheDocument();
+  expect(screen.getByText(/no link to any account, so the same phone cannot receive the reward again/)).toBeInTheDocument();
+});

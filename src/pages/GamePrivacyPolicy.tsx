@@ -40,6 +40,10 @@ interface GamePrivacyPolicyProps {
   contactEmail?: string;
 }
 
+/** "a", "a and b", "a, b and c". */
+const joinList = (items: string[]): string =>
+  items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
+
 const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
   gameName,
   storeName,
@@ -116,8 +120,8 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                 <p>
                   We also keep the country you play from, as a two-letter code (for example "NP"
                   for Nepal), and show it as a small flag next to your username to other players.
-                  We work it out from your network connection when you use the game; we never store
-                  your IP address, your city, or your exact location. You can hide your flag in
+                  We work it out from your network connection when you use the game, and never keep
+                  your city or your exact location. You can hide your flag in
                   Settings › Show my country flag, which also deletes the stored country.
                 </p>
               )}
@@ -141,8 +145,10 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                     We also record an identifier for your device, in a one-way scrambled form that
                     cannot be turned back into the original. On Android this is derived from the
                     device's Android ID; on iOS it is a random value the game creates. It is used only
-                    to stop one phone from collecting the same invite reward more than once, never for
-                    advertising and never shared. It is kept with your account and deleted with it.
+                    to stop one phone from collecting the same invite reward, or the first-game reward,
+                    more than once, never for advertising and never shared. It is kept with your account
+                    and deleted with it, except that a phone which has received the first-game reward
+                    stays marked, with no link to any account, so it cannot receive it again.
                   </p>
                 </>
               )}
@@ -209,6 +215,13 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                 Android Keystore). On iOS that storage can outlive deleting the app, which means
                 reinstalling returns you to the same account rather than a new one; deleting your
                 account in the game clears it.
+              </p>
+              <p>
+                Each time the game signs you in, including as a guest, our sign-in service records
+                the IP address the request came from and the app's user-agent text, which names the
+                app and your device's operating system. We use this to keep accounts secure and to
+                spot abuse. It is kept with that sign-in session until you sign out or delete your
+                account.
               </p>
               {hasAds && (
                 <p>
@@ -302,6 +315,50 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
           )}
         </section>
 
+        {isOnline && (
+          <section>
+            <h2>{next()}. Why We Use Your Information (Legal Bases)</h2>
+            <p>UK and EU data protection law requires a legal basis for each use of your data:</p>
+            <ul>
+              <li>
+                <strong>To provide the game you asked for (contract):</strong> your account, username
+                and avatar, friends and room invites, the games you play, your coins, gems and items
+                {hasInAppPurchases ? ', your purchases' : ''}, and saving your account if you choose
+                to.
+              </li>
+              <li>
+                <strong>Our legitimate interests:</strong>{' '}
+                {joinList(
+                  [
+                    'keeping accounts secure and the game fair (sign-in records' +
+                      (hasInstallAttribution ? ' and the device check for invite rewards)' : ')'),
+                    hasCrashReporting ? 'finding and fixing errors (error reports)' : '',
+                    hasCountryFlags ? 'showing your country flag, which you can turn off' : '',
+                    hasInstallAttribution ? 'seeing which links bring players to the game' : '',
+                    hasOfflinePlayCounts ? 'counting offline games anonymously' : '',
+                  ].filter(Boolean),
+                )}
+                . We use only what these need, and they do not override your rights.
+              </li>
+              {(hasPushNotifications || hasAds || hasOptInAnalytics) && (
+                <li>
+                  <strong>Your consent:</strong>{' '}
+                  {joinList(
+                    [
+                      hasPushNotifications ? 'notifications' : '',
+                      hasAds ? 'personalized ads (where you allow them)' : '',
+                      hasOptInAnalytics ? `the optional Help improve ${gameName} events` : '',
+                    ].filter(Boolean),
+                  )}
+                  . You can withdraw consent at any time in the game or in your device settings, as
+                  described under "Your Rights and Choices". Withdrawing does not affect what was
+                  done before.
+                </li>
+              )}
+            </ul>
+          </section>
+        )}
+
         <section>
           <h2>{next()}. Third-Party Services</h2>
           {isOnline ? (
@@ -333,8 +390,9 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                 <>
                   <p>
                     {gameName} shows ads through Google AdMob. To do this, AdMob and Google may
-                    collect and process your device's advertising identifier and limited device,
-                    network, and usage information to select, deliver, cap, and measure ads and to
+                    collect and process your device's advertising identifier, your approximate
+                    location (worked out from your IP address), and limited device, network, and usage
+                    information to select, deliver, cap, and measure ads and to
                     detect invalid activity. Depending on your consent and settings, ads may be
                     personalized (interest-based) or non-personalized.
                   </p>
@@ -494,7 +552,10 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                 ? ' Payments are handled by the Apple App Store or Google Play and are never' +
                   ' processed on our servers.'
                 : ''}{' '}
-              We follow reasonable security practices in how we develop and maintain the app.
+              Everything sent between the game and our servers is encrypted in transit (HTTPS/TLS),
+              and Supabase encrypts the stored data at rest (AES-256). Our database is hosted in
+              Supabase's Frankfurt, Germany region, in the EU. We follow reasonable security
+              practices in how we develop and maintain the app.
             </p>
           ) : isSync ? (
             <p>
@@ -627,6 +688,18 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
             <li>Object to processing of your data</li>
             <li>Request data portability</li>
           </ul>
+          {isOnline && (
+            <p>
+              To use any of these rights, email{' '}
+              <a href={`mailto:${contactEmail}`}>{contactEmail}</a>; we answer within one month.
+              You also have the right to
+              complain to the UK Information Commissioner's Office (
+              <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noreferrer">
+                ico.org.uk
+              </a>
+              ) or the data protection authority where you live.
+            </p>
+          )}
           {isLeaderboard && (
             <p>
               For the leaderboard, email{' '}
