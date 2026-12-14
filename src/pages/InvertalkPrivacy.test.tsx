@@ -24,3 +24,11 @@ test('describes the anonymous analytics the app actually ships', () => {
   expect(screen.getByText(/one year/i)).toBeInTheDocument();
   expect(screen.getByText(/do not sell or rent/i)).toBeInTheDocument();
 });
+
+test('says analytics waits for agreement and can be turned off', () => {
+  render(<InvertalkPrivacy />);
+  expect(screen.getByText(/Analytics starts only after you agree/i)).toBeInTheDocument();
+  expect(screen.getByText(/not even the fact that you declined/i)).toBeInTheDocument();
+  expect(screen.getByText(/turn off "Anonymous usage stats"/i)).toBeInTheDocument();
+  expect(screen.queryByText(/shown, accepted or declined/i)).not.toBeInTheDocument();
+});
