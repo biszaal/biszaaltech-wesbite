@@ -10,7 +10,10 @@ import './LegalPages.css';
  * - analytics is PostHog (US cloud, free plan: 1-year retention) with an allowlist of events,
  *   no replay, no autocapture, no GeoIP, no person profiles and the device name blanked
  *   (src/analytics/ in the app repo). The PostHog project must have "Discard client IP data"
- *   switched on, because section 4 says so.
+ *   switched on, because section 4 says so;
+ * - analytics starts only after the person agrees to the recording notice; "Not now" sends
+ *   nothing, not even the decline; Settings > "Anonymous usage stats" turns it off and the
+ *   choice is kept in the consent file (src/game/consent.ts in the app repo).
  * If the app's analytics, host region or audio handling change, rewrite this page before the
  * build ships.
  */
@@ -21,7 +24,7 @@ const InvertalkPrivacy: React.FC = () => {
     <main id="main" className="legal-page">
       <div className="legal-container">
         <h1>Invertalk Privacy Policy</h1>
-        <p className="last-updated">Last updated: November 24, 2026</p>
+        <p className="last-updated">Last updated: December 14, 2026</p>
 
         <section>
           <h2>1. Introduction</h2>
@@ -32,9 +35,9 @@ const InvertalkPrivacy: React.FC = () => {
           </p>
           <p>
             The short version: your voice never leaves your phone unless you choose to share a
-            recording. There is no account and we never ask for your name or email. We collect a
-            small amount of anonymous usage data to learn whether the game works, and it never
-            includes your voice or the words you choose.
+            recording. There is no account and we never ask for your name or email. If you agree,
+            we collect a small amount of anonymous usage data to learn whether the game works. It
+            never includes your voice or the words you choose, and you can turn it off at any time.
           </p>
         </section>
 
@@ -72,10 +75,14 @@ const InvertalkPrivacy: React.FC = () => {
           <h2>3. Information Stored Only on Your Device</h2>
           <ul>
             <li>
-              The date you agreed to the in-app recording notice, so the app doesn't ask again. You
-              can read the notice again at any time in Settings.
+              The date you agreed to the in-app recording notice, so the app doesn't ask again, and
+              whether you have turned anonymous usage stats off. You can read the notice again at
+              any time in Settings.
             </li>
-            <li>A random analytics identifier (see section 4) and any events waiting to be sent.</li>
+            <li>
+              A random analytics identifier and any events waiting to be sent, once you have agreed
+              (see section 4).
+            </li>
           </ul>
           <p>Deleting the app removes all of this from your phone.</p>
         </section>
@@ -87,6 +94,11 @@ const InvertalkPrivacy: React.FC = () => {
             people finish a challenge or share a result. This helps us fix problems and decide what
             to improve.
           </p>
+          <p>
+            Analytics starts only after you agree to the recording notice. If you choose "Not now",
+            the app sends nothing at all, not even the fact that you declined. You can turn
+            analytics off at any time in the app's Settings (see section 8).
+          </p>
           <h3>What is sent</h3>
           <ul>
             <li>
@@ -94,7 +106,7 @@ const InvertalkPrivacy: React.FC = () => {
               advertising ID, and it is not linked to any account (there are no accounts).
             </li>
             <li>
-              Game events: the recording notice was shown, accepted or declined; you started a
+              Game events: you agreed to the recording notice; you started a
               challenge (with the id of a built-in phrase, or just "custom" for your own phrase,
               never the words); microphone permission was granted or denied; a recording finished
               (its length, sample rate, channel count and audio format) or was interrupted; reversing
@@ -161,6 +173,11 @@ const InvertalkPrivacy: React.FC = () => {
           <ul>
             <li>To stop recording, turn off microphone access in your phone's settings.</li>
             <li>
+              To stop anonymous usage stats, turn off "Anonymous usage stats" in the app's
+              Settings. This stops collection immediately and is remembered on this phone. You can
+              turn it back on there at any time.
+            </li>
+            <li>
               To delete everything stored on your phone, delete the app. This removes the consent
               record, the analytics identifier and any recordings still on the device.
             </li>
@@ -173,8 +190,8 @@ const InvertalkPrivacy: React.FC = () => {
           <p>
             Depending on where you live, including the UK and the EU, you may have rights to
             access, correct or delete personal data, or to object to its use. For the anonymous
-            analytics we rely on our legitimate interest in keeping the game working and improving
-            it. If you are unhappy with how we handle your data, you can complain to the
+            analytics we rely on your consent, which you give by agreeing to the recording notice
+            and can withdraw at any time in the app's Settings. If you are unhappy with how we handle your data, you can complain to the
             Information Commissioner's Office (
             <a href="https://ico.org.uk" target="_blank" rel="noreferrer">ico.org.uk</a>) or your
             local supervisory authority.
