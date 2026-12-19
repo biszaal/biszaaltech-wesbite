@@ -7,7 +7,7 @@ import './LegalPages.css';
  * Written from the app's shipped behaviour (repo: github.com/biszaal/invertalk):
  * - audio is recorded, reversed and played on the device and never uploaded; temp files are
  *   deleted after each game, on retry/new phrase/leaving, and at the next launch;
- * - analytics is PostHog (US cloud, free plan: 1-year retention) with an allowlist of events,
+ * - analytics is PostHog (EU cloud, free plan: 1-year retention) with an allowlist of events,
  *   no replay, no autocapture, no GeoIP, no person profiles and the device name blanked
  *   (src/analytics/ in the app repo). The PostHog project must have "Discard client IP data"
  *   switched on, because section 4 says so;
@@ -24,7 +24,7 @@ const InvertalkPrivacy: React.FC = () => {
     <main id="main" className="legal-page">
       <div className="legal-container">
         <h1>Invertalk Privacy Policy</h1>
-        <p className="last-updated">Last updated: December 14, 2026</p>
+        <p className="last-updated">Last updated: December 19, 2026</p>
 
         <section>
           <h2>1. Introduction</h2>
@@ -136,7 +136,7 @@ const InvertalkPrivacy: React.FC = () => {
         <section>
           <h2>5. Where Data Is Processed and How Long It Is Kept</h2>
           <p>
-            PostHog processes the analytics data for us on servers in the United States. It keeps
+            PostHog processes the analytics data for us on servers in the European Union. It keeps
             analytics events for one year. Expired events are then removed in PostHog's monthly
             clean-up, which can take up to about two months longer, and PostHog's backups hold
             them for about two weeks.
