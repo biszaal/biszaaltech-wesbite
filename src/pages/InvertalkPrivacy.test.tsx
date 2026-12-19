@@ -32,3 +32,9 @@ test('says analytics waits for agreement and can be turned off', () => {
   expect(screen.getByText(/turn off "Anonymous usage stats"/i)).toBeInTheDocument();
   expect(screen.queryByText(/shown, accepted or declined/i)).not.toBeInTheDocument();
 });
+
+test('says analytics is processed in the European Union', () => {
+  render(<InvertalkPrivacy />);
+  expect(screen.getByText(/servers in the European Union/i)).toBeInTheDocument();
+  expect(screen.queryByText(/United States/i)).not.toBeInTheDocument();
+});
