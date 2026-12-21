@@ -24,12 +24,12 @@ const InvertalkPrivacy: React.FC = () => {
     <main id="main" className="legal-page">
       <div className="legal-container">
         <h1>Invertalk Privacy Policy</h1>
-        <p className="last-updated">Last updated: December 19, 2026</p>
+        <p className="last-updated">Last updated: December 21, 2026</p>
 
         <section>
           <h2>1. Introduction</h2>
           <p>
-            Bishal Aryal, trading as Biszaal Tech ("we," "our," or "us") develops Invertalk, a party game for two people
+            Biszaal Tech Ltd. ("we," "our," or "us") develops Invertalk, a party game for two people
             sharing one phone, on iOS and Android. This privacy policy explains what the app does
             with your voice and with other information, and what rights you have.
           </p>
@@ -211,7 +211,7 @@ const InvertalkPrivacy: React.FC = () => {
           <h2>10. Contact Us</h2>
           <p>If you have any questions about this privacy policy, please contact us at:</p>
           <div className="contact-info">
-            <p><strong>Bishal Aryal, trading as Biszaal Tech</strong></p>
+            <p><strong>Biszaal Tech Ltd.</strong></p>
             <p>Email: {CONTACT_EMAIL}</p>
           </div>
         </section>
