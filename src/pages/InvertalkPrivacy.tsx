@@ -30,11 +30,11 @@ const InvertalkPrivacy: React.FC = () => {
           <h2>1. Introduction</h2>
           <p>
             Biszaal Tech Ltd. ("we," "our," or "us") develops Invertalk, a party game for two people
-            sharing one phone, on iOS and Android. This privacy policy explains what the app does
+            sharing one device, on iOS and Android. This privacy policy explains what the app does
             with your voice and with other information, and what rights you have.
           </p>
           <p>
-            The short version: your voice never leaves your phone unless you choose to share a
+            The short version: your voice never leaves your device unless you choose to share a
             recording. There is no account and we never ask for your name or email. If you agree,
             we collect a small amount of anonymous usage data to learn whether the game works. It
             never includes your voice or the words you choose, and you can turn it off at any time.
@@ -50,7 +50,7 @@ const InvertalkPrivacy: React.FC = () => {
               background.
             </li>
             <li>
-              <strong>Processed on your phone.</strong> Recording, reversing and playing audio all
+              <strong>Processed on your device.</strong> Recording, reversing and playing audio all
               happen on your device. Your recordings are never uploaded to us or to anyone else.
             </li>
             <li>
@@ -59,12 +59,12 @@ const InvertalkPrivacy: React.FC = () => {
               game, and when the app next starts.
             </li>
             <li>
-              <strong>Phrases stay private.</strong> The phrase you pick or type stays on your phone.
+              <strong>Phrases stay private.</strong> The phrase you pick or type stays on your device.
               It is never sent to us, never included in analytics, and never added to anything you
               share.
             </li>
             <li>
-              <strong>Sharing is your choice.</strong> If you tap "Share the reveal", your phone's
+              <strong>Sharing is your choice.</strong> If you tap "Share the reveal", your device's
               share menu opens with that one audio clip. What happens next is up to you and the app
               you share to, whose own privacy policy then applies.
             </li>
@@ -84,7 +84,7 @@ const InvertalkPrivacy: React.FC = () => {
               (see section 4).
             </li>
           </ul>
-          <p>Deleting the app removes all of this from your phone.</p>
+          <p>Deleting the app removes all of this from your device.</p>
         </section>
 
         <section>
@@ -148,7 +148,7 @@ const InvertalkPrivacy: React.FC = () => {
           <ul>
             <li>
               <strong>Microphone:</strong> to record the phrase and the imitation. You can turn it
-              off at any time in your phone's settings; the game then can't record.
+              off at any time in your device's settings; the game then can't record.
             </li>
             <li>
               <strong>Internet:</strong> only to send the anonymous analytics described in section 4.
@@ -164,7 +164,7 @@ const InvertalkPrivacy: React.FC = () => {
           <p>
             Invertalk is a general-audience party game with original, family-friendly phrases. It
             does not ask anyone for personal information, has no chat or accounts, and shows no
-            ads. The only data that leaves the phone is the anonymous usage data in section 4.
+            ads. The only data that leaves the device is the anonymous usage data in section 4.
           </p>
         </section>
 
@@ -174,11 +174,11 @@ const InvertalkPrivacy: React.FC = () => {
             <li>To stop recording, turn off microphone access in your phone's settings.</li>
             <li>
               To stop anonymous usage stats, turn off "Anonymous usage stats" in the app's
-              Settings. This stops collection immediately and is remembered on this phone. You can
+              Settings. This stops collection immediately and is remembered on this device. You can
               turn it back on there at any time.
             </li>
             <li>
-              To delete everything stored on your phone, delete the app. This removes the consent
+              To delete everything stored on your device, delete the app. This removes the consent
               record, the analytics identifier and any recordings still on the device.
             </li>
             <li>
