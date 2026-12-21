@@ -13,7 +13,7 @@ test('states that voice and phrases stay on the device', () => {
   render(<InvertalkPrivacy />);
   expect(screen.getByText(/recordings are never uploaded/i)).toBeInTheDocument();
   expect(screen.getByText(/deleted when a game ends/i)).toBeInTheDocument();
-  expect(screen.getByText(/phrase you pick or type stays on your phone/i)).toBeInTheDocument();
+  expect(screen.getByText(/phrase you pick or type stays on your device/i)).toBeInTheDocument();
 });
 
 test('describes the anonymous analytics the app actually ships', () => {
