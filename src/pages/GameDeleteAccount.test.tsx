@@ -24,7 +24,9 @@ test('names the app, the store listing, and the developer', () => {
 
 test('gives the in-app steps and a route for players who uninstalled', () => {
   renderPage();
-  // The path a player actually walks: home dock, then the button at the bottom.
+  // The path a player actually walks: the gear on the home screen, then the button at the
+  // bottom of Settings. Older versions have the button on the Account screen.
+  expect(screen.getByText(/tap the gear at the top/i)).toBeInTheDocument();
   expect(screen.getByText(/dock along the bottom/i)).toBeInTheDocument();
   expect(screen.getAllByText('Delete account').length).toBeGreaterThan(0);
   expect(screen.getByText(/already uninstalled the game/i)).toBeInTheDocument();

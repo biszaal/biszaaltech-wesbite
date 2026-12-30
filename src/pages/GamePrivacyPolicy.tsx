@@ -121,8 +121,8 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                   We also keep the country you play from, as a two-letter code (for example "NP"
                   for Nepal), and show it as a small flag next to your username to other players.
                   We work it out from your network connection when you use the game, and never keep
-                  your city or your exact location. You can hide your flag in
-                  Settings › Show my country flag, which also deletes the stored country.
+                  your city or your exact location. You can hide your flag in Settings › My flag
+                  (Show my country flag in older versions), which also deletes the stored country.
                 </p>
               )}
               {hasReferrals && (
@@ -167,8 +167,7 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
               )}
               {hasOptInAnalytics && (
                 <p>
-                  If you turn on Settings › Help improve {gameName} (it is off unless you turn it
-                  on), we also record a short list of gameplay events against your account: when a
+                  If you turn on Settings › Help improve (it is off unless you turn it on), we also record a short list of gameplay events against your account: when a
                   session starts, when a match starts and finishes, when you cancel a search, reconnect, share or
                   join an invite, and when a purchase or rewarded ad is delivered. These record
                   what happened and when, and nothing else: no chat, no names, and no advertising
@@ -188,8 +187,9 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                   operating system, which platform it came from (iOS or Android), and the account it
                   belongs to, so we can tell you when a friend invites you to a room or sends you a
                   friend request. We ask for permission at the point it becomes useful rather than
-                  at first launch, and the game works normally if you decline. Turning notifications
-                  off in the game (Settings › Notifications) deletes the token from our servers.
+                  at first launch, and the game works normally if you decline. Turning invites off
+                  in the game (Settings › Invites, or Settings › Notifications in older versions)
+                  deletes the token from our servers.
                 </p>
               )}
               <p>
@@ -657,8 +657,9 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
                   {hasCrashReporting ? ' Error reports are kept by Sentry for up to 90 days.' : ''}
                 </p>
                 <p>
-                  You can delete your account from the Account screen inside the game, which removes the
-                  account and the data linked to it.
+                  You can delete your account inside the game, at the bottom of Settings (in older
+                  versions, at the bottom of the Account screen). This removes the account and the
+                  data linked to it.
                   {deleteAccountPath && (
                     <>
                       {' '}Our <a href={deleteAccountPath}>account deletion page</a> sets out the steps,
@@ -710,15 +711,14 @@ const GamePrivacyPolicy: React.FC<GamePrivacyPolicyProps> = ({
           )}
           {hasPushNotifications && (
             <p>
-              You can turn notifications off at any time in the game under Settings › Notifications,
-              or in your device's notification settings. Doing it in the game also deletes the push
-              token we hold for that device.
+              You can turn notifications off at any time in the game under Settings › Invites
+              (Settings › Notifications in older versions), or in your device's notification
+              settings. Doing it in the game also deletes the push token we hold for that device.
             </p>
           )}
           {hasOptInAnalytics && (
             <p>
-              You can turn Settings › Help improve {gameName} on or off at any time. Turning it off
-              deletes the gameplay events already recorded for your account.
+              You can turn Settings › Help improve on or off at any time. Turning it off deletes the gameplay events already recorded for your account.
             </p>
           )}
           {hasLocalReminders && (
