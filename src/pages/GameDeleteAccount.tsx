@@ -84,15 +84,21 @@ const GameDeleteAccount: React.FC<GameDeleteAccountProps> = ({
         <ol>
           <li>Open {gameName} on your device.</li>
           <li>
-            On the home screen, tap <strong>Account</strong> in the dock along the bottom.
+            On the home screen, tap the gear at the top to open <strong>Settings</strong>.
           </li>
           <li>
-            Scroll to the bottom of the Account screen and tap <strong>Delete account</strong>.
+            Scroll to the bottom and tap <strong>Delete account</strong>.
           </li>
           <li>
-            Read the confirmation, then tap <strong>Delete</strong>.
+            Read the confirmation, then tap <strong>Delete</strong>. If you are playing as a guest,
+            you are asked once more.
           </li>
         </ol>
+        <p>
+          If you don't see it there, your version of the game has it in another place: tap{' '}
+          <strong>Account</strong> in the dock along the bottom of the home screen and scroll to the
+          bottom of that screen.
+        </p>
         <p>
           Your account and the data listed below are erased from our servers straight away, and the
           game returns to a fresh guest player on that device.
@@ -109,9 +115,9 @@ const GameDeleteAccount: React.FC<GameDeleteAccountProps> = ({
           back when it is done.
         </p>
         <p>
-          If you never saved an account and played only as a guest, include the username and friend
-          code shown on your Account screen — without them we have no way to identify which guest
-          account is yours.
+          If you never saved an account and played only as a guest, include the username shown on
+          your Account screen and the friend code shown on your Friends screen. Without them we have
+          no way to identify which guest account is yours.
         </p>
       </section>
 
@@ -158,9 +164,9 @@ const GameDeleteAccount: React.FC<GameDeleteAccountProps> = ({
           it, are not refundable, and cannot be moved to a new account or restored later.
         </p>
         <p>
-          If you only want to play on a different device, you do not need to delete anything — use{' '}
-          <strong>Save account</strong> on the Account screen, then <strong>Sign in</strong> on the
-          new device, and your progress and purchases come with you.
+          If you only want to play on a different device, you do not need to delete anything. Save
+          your account on the Account screen, then sign in on the new device, and your progress and
+          purchases come with you.
         </p>
       </section>
 

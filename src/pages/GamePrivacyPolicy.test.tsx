@@ -116,7 +116,9 @@ test('discloses push notifications, retention, and account recovery (Ludo)', () 
   expect(screen.getByText(/store a push token/)).toBeInTheDocument();
   expect(screen.getByText(/Expo's push notification service/)).toBeInTheDocument();
   // Stated once where the token is described, once under the player's choices.
-  expect(screen.getAllByText(/Settings › Notifications/)).toHaveLength(2);
+  // Under the name it has in the game now, and the one older versions use.
+  expect(screen.getAllByText(/Settings › Invites/)).toHaveLength(2);
+  expect(screen.getAllByText(/Settings › Notifications in older versions/)).toHaveLength(2);
   // A reinstall recovers the same account, so say where the token lives.
   expect(screen.getByText(/iOS Keychain or\s+Android Keystore/)).toBeInTheDocument();
   // Retention windows and in-app deletion.
@@ -127,7 +129,7 @@ test('discloses push notifications, retention, and account recovery (Ludo)', () 
   expect(screen.getByText(/moves are removed 24 hours after they are played/)).toBeInTheDocument();
   expect(screen.getByText(/finished games 7 days\s+after they end/)).toBeInTheDocument();
   expect(screen.getByText(/within 15 minutes for a quick match/)).toBeInTheDocument();
-  expect(screen.getByText(/delete your account from the Account screen/)).toBeInTheDocument();
+  expect(screen.getByText(/at the bottom of Settings \(in older\s+versions, at the bottom of the Account screen\)/)).toBeInTheDocument();
 });
 
 test('discloses the country flag and referrals only when those flags are set (Ludo)', () => {
@@ -138,7 +140,7 @@ test('discloses the country flag and referrals only when those flags are set (Lu
   // precise location, and a switch that hides it and deletes it.
   expect(screen.getByText(/two-letter code/)).toBeInTheDocument();
   expect(screen.getByText(/never keep\s+your city or your exact location/)).toBeInTheDocument();
-  expect(screen.getByText(/Settings › Show my country flag/)).toBeInTheDocument();
+  expect(screen.getByText(/Settings › My flag\s+\(Show my country flag in older versions\)/)).toBeInTheDocument();
   // Referrals: who invited whom, recorded so both players can be rewarded.
   expect(screen.getByText(/record that they invited you/)).toBeInTheDocument();
   cleanup();
